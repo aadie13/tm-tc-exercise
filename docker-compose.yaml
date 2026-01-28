@@ -1,0 +1,13 @@
+services:
+  server:
+    build: .
+    container_name: tc_server
+    command: ["python", "server.py", "--host", "0.0.0.0", "--port", "5005"]
+
+  client:
+    build: .
+    depends_on:
+      - server
+    command: ["python", "client.py", "--host", "server", "--port", "5005", "--log", "/app/telemetry_log.csv"]
+    volumes:
+      - ./:/app
